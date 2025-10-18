@@ -1013,22 +1013,30 @@ func (ctx *internalContext) rebuild() rebuildState {
 	}
 
 	// Store the recent build for the dev server
+	freshness := 250 * time.Millisecond
 	recentBuild := &build.state.result
 	ctx.mutex.Lock()
 	ctx.activeBuild = nil
-	ctx.recentBuild = recentBuild
+	if ctx.handler != nil {
+		freshness = ctx.handler.freshness
+	}
+	if freshness != 0 {
+		ctx.recentBuild = recentBuild
+	}
 	ctx.latestHashes = newHashes
 	ctx.mutex.Unlock()
 
 	// Clear the recent build after it goes stale
-	go func() {
-		time.Sleep(250 * time.Millisecond)
-		ctx.mutex.Lock()
-		if ctx.recentBuild == recentBuild {
-			ctx.recentBuild = nil
-		}
-		ctx.mutex.Unlock()
-	}()
+	if freshness > 0 {
+		go func() {
+			time.Sleep(freshness)
+			ctx.mutex.Lock()
+			if ctx.recentBuild == recentBuild {
+				ctx.recentBuild = nil
+			}
+			ctx.mutex.Unlock()
+		}()
+	}
 
 	build.waitGroup.Done()
 	return build.state

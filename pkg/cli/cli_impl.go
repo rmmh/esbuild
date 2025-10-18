@@ -1416,6 +1416,7 @@ func parseServeOptionsImpl(osArgs []string) (api.ServeOptions, []string, error) 
 	keyfile := ""
 	certfile := ""
 	fallback := ""
+	freshnessText := ""
 	var corsOrigin []string
 
 	// Filter out server-specific flags
@@ -1433,6 +1434,8 @@ func parseServeOptionsImpl(osArgs []string) (api.ServeOptions, []string, error) 
 			certfile = arg[len("--certfile="):]
 		} else if strings.HasPrefix(arg, "--serve-fallback=") {
 			fallback = arg[len("--serve-fallback="):]
+		} else if strings.HasPrefix(arg, "--serve-freshness=") {
+			freshnessText = arg[len("--serve-freshness="):]
 		} else if strings.HasPrefix(arg, "--cors-origin=") {
 			corsOrigin = strings.Split(arg[len("--cors-origin="):], ",")
 		} else {
@@ -1466,13 +1469,22 @@ func parseServeOptionsImpl(osArgs []string) (api.ServeOptions, []string, error) 
 		}
 	}
 
+	freshness := int64(250)
+	if freshnessText != "" {
+		freshness, err = strconv.ParseInt(freshnessText, 10, 32)
+		if err != nil {
+			return api.ServeOptions{}, nil, err
+		}
+	}
+
 	return api.ServeOptions{
-		Port:     int(port),
-		Host:     host,
-		Servedir: servedir,
-		Keyfile:  keyfile,
-		Certfile: certfile,
-		Fallback: fallback,
+		Port:        int(port),
+		Host:        host,
+		Servedir:    servedir,
+		FreshnessMS: int(freshness),
+		Keyfile:     keyfile,
+		Certfile:    certfile,
+		Fallback:    fallback,
 		CORS: api.CORSOptions{
 			Origin: corsOrigin,
 		},

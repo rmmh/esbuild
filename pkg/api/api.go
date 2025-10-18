@@ -482,14 +482,15 @@ func Transform(input string, options TransformOptions) TransformResult {
 
 // Documentation: https://esbuild.github.io/api/#serve-arguments
 type ServeOptions struct {
-	Port      int
-	Host      string
-	Servedir  string
-	Keyfile   string
-	Certfile  string
-	Fallback  string
-	CORS      CORSOptions
-	OnRequest func(ServeOnRequestArgs)
+	Port        int
+	Host        string
+	Servedir    string
+	FreshnessMS int
+	Keyfile     string
+	Certfile    string
+	Fallback    string
+	CORS        CORSOptions
+	OnRequest   func(ServeOnRequestArgs)
 }
 
 // Documentation: https://esbuild.github.io/api/#cors

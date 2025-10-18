@@ -28,6 +28,7 @@ export interface ServeRequest {
   port?: number
   host?: string
   servedir?: string
+  freshnessMS?: number
   keyfile?: string
   certfile?: string
   fallback?: string

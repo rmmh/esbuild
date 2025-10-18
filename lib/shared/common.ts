@@ -1081,6 +1081,7 @@ function buildOrContextImpl(
           const port = getFlag(options, keys, 'port', mustBeValidPortNumber)
           const host = getFlag(options, keys, 'host', mustBeString)
           const servedir = getFlag(options, keys, 'servedir', mustBeString)
+          const freshnessMS = getFlag(options, keys, 'freshnessMS', mustBeInteger)
           const keyfile = getFlag(options, keys, 'keyfile', mustBeString)
           const certfile = getFlag(options, keys, 'certfile', mustBeString)
           const fallback = getFlag(options, keys, 'fallback', mustBeString)
@@ -1096,6 +1097,7 @@ function buildOrContextImpl(
           if (port !== void 0) request.port = port
           if (host !== void 0) request.host = host
           if (servedir !== void 0) request.servedir = servedir
+          if (freshnessMS !== void 0) request.freshnessMS = freshnessMS
           if (keyfile !== void 0) request.keyfile = keyfile
           if (certfile !== void 0) request.certfile = certfile
           if (fallback !== void 0) request.fallback = fallback

@@ -45,6 +45,7 @@ type apiHandler struct {
 	outdirPathPrefix string
 	publicPath       string
 	servedir         string
+	freshness        time.Duration
 	keyfileToLower   string
 	certfileToLower  string
 	fallback         string
@@ -891,6 +892,7 @@ func (ctx *internalContext) Serve(serveOptions ServeOptions) (ServeResult, error
 		absOutputDir:     ctx.args.options.AbsOutputDir,
 		publicPath:       ctx.args.options.PublicPath,
 		servedir:         serveOptions.Servedir,
+		freshness:        time.Duration(serveOptions.FreshnessMS) * time.Millisecond,
 		keyfileToLower:   strings.ToLower(serveOptions.Keyfile),
 		certfileToLower:  strings.ToLower(serveOptions.Certfile),
 		fallback:         serveOptions.Fallback,

@@ -384,6 +384,9 @@ func (service *serviceType) handleIncomingPacket(bytes []byte) {
 							options.Port = value.(int)
 						}
 					}
+					if value, ok := request["freshnessMS"]; ok {
+						options.FreshnessMS = value.(int)
+					}
 					if value, ok := request["servedir"]; ok {
 						options.Servedir = value.(string)
 					}
